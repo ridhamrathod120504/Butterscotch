@@ -79,7 +79,7 @@ export default function BusinessesPage() {
           </p>
         </div>
         <Button asChild>
-          <Link href="/dashboard/businesses/new">
+          <Link href="/businesses/new">
             <Plus className="h-4 w-4" />
             Add business
           </Link>
@@ -123,7 +123,7 @@ export default function BusinessesPage() {
               </p>
             </div>
             <Button asChild>
-              <Link href="/dashboard/businesses/new">
+              <Link href="/businesses/new">
                 <Plus className="h-4 w-4" />
                 Add business
               </Link>
@@ -138,7 +138,7 @@ export default function BusinessesPage() {
           {businesses.map((biz) => (
             <Link
               key={biz.id}
-              href={`/dashboard/businesses/${biz.id}`}
+              href={`/businesses/${biz.id}`}
               className="group block"
             >
               <Card className="h-full transition-shadow group-hover:shadow-md">

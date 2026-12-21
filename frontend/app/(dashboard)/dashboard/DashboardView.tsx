@@ -341,7 +341,7 @@ function BusinessProfileCard({
         </CardHeader>
         <CardContent>
           <Button asChild>
-            <Link href="/dashboard/businesses/new">
+            <Link href="/businesses/new">
               <Plus className="h-4 w-4" />
               Create business profile
             </Link>
@@ -406,7 +406,7 @@ function BusinessProfileCard({
             <span>
               Follow-up questions are required to improve your profile quality.{" "}
               <Link
-                href={`/dashboard/businesses/${business.id}`}
+                href={`/businesses/${business.id}`}
                 className="font-medium underline underline-offset-2"
               >
                 Answer now →
@@ -422,7 +422,7 @@ function BusinessProfileCard({
             <span>
               Adding more details can improve your lead quality.{" "}
               <Link
-                href={`/dashboard/businesses/${business.id}`}
+                href={`/businesses/${business.id}`}
                 className="font-medium underline underline-offset-2"
               >
                 Edit profile
@@ -432,7 +432,7 @@ function BusinessProfileCard({
         )}
 
         <Button asChild variant="outline" size="sm">
-          <Link href={`/dashboard/businesses/${business.id}`}>
+          <Link href={`/businesses/${business.id}`}>
             View full profile
             <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
           </Link>
@@ -468,14 +468,14 @@ function GenerateLeadsCard({ business }: { business: BusinessSummary | null }) {
       <CardContent className="mt-auto">
         {!business ? (
           <Button asChild className="w-full">
-            <Link href="/dashboard/businesses/new">
+            <Link href="/businesses/new">
               <Plus className="h-4 w-4" />
               Create business
             </Link>
           </Button>
         ) : canGenerate ? (
           <Button asChild className="w-full">
-            <Link href={`/dashboard/businesses/${business.id}`}>
+            <Link href={`/businesses/${business.id}`}>
               <Zap className="h-4 w-4" />
               Generate Leads
             </Link>
@@ -506,7 +506,7 @@ function RecentBatchesCard({
         <div className="flex items-center justify-between gap-2">
           <CardTitle className="text-base">Recent Lead Generation Runs</CardTitle>
           <Button asChild variant="ghost" size="sm" className="text-xs">
-            <Link href="/dashboard/leads">View all leads →</Link>
+            <Link href="/leads">View all leads →</Link>
           </Button>
         </div>
         <CardDescription>
