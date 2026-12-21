@@ -1,6 +1,6 @@
 """Application configuration using Pydantic settings"""
 
-from typing import List
+from typing import List, Union
 
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -20,14 +20,21 @@ class Settings(BaseSettings):
     # Accepts either a JSON list  ─ '["http://localhost:3000"]'
     # or a comma-separated string ─ 'http://localhost:3000,http://localhost:3001'
     # -------------------------------------------------------------------------
-    CORS_ORIGINS: List[str] = ["http://localhost:3000", "http://localhost:3001"]
+    CORS_ORIGINS: Union[str, List[str]] = [
+        "http://localhost:3000",
+        "http://localhost:3001",
+    ]
 
     @field_validator("CORS_ORIGINS", mode="before")
     @classmethod
     def parse_cors_origins(cls, value):
         if isinstance(value, str):
-            # Comma-separated string from env
-            return [origin.strip() for origin in value.split(",") if origin.strip()]
+            stripped = value.strip()
+            if stripped.startswith("["):
+                import json  # noqa: PLC0415
+
+                return json.loads(stripped)
+            return [origin.strip() for origin in stripped.split(",") if origin.strip()]
         return value
 
     # -------------------------------------------------------------------------
@@ -71,6 +78,7 @@ class Settings(BaseSettings):
         env_file=".env",
         env_file_encoding="utf-8",
         case_sensitive=True,
+        extra="ignore",
     )
 
 
