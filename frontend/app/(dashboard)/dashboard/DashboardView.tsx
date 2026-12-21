@@ -94,12 +94,13 @@ const MOCK_DATA: DashboardData = {
 
 async function fetchDashboardData(workspaceId?: string): Promise<DashboardData> {
   const params = workspaceId ? `?workspace_id=${workspaceId}` : "";
+  const batchQuery = params ? `${params}&limit=5` : "?limit=5";
 
   // Fetch in parallel; each call degrades gracefully on error.
   const [businessesResult, leadsResult, batchesResult] = await Promise.allSettled([
-    api.get<{ businesses: BusinessSummary[] }>(`/api/v1/businesses${params}`),
+    api.get<{ businesses: BusinessSummary[] }>(`/api/v1/businesses/${params}`),
     api.get<{ total: number; stats: LeadStats }>(`/api/v1/leads/stats${params}`),
-    api.get<{ batches: BatchSummary[] }>(`/api/v1/leads/batches${params}&limit=5`),
+    api.get<{ batches: BatchSummary[] }>(`/api/v1/leads/batches${batchQuery}`),
   ]);
 
   // Business — use first one (most recent) or null

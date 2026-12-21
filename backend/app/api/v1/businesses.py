@@ -122,7 +122,7 @@ def _business_dict_to_profile(
     response_model=dict,
 )
 async def list_businesses(
-    workspace_id: str,
+    workspace_id: str | None = None,
     limit: int = 50,
     offset: int = 0,
     current_user: Annotated[UserResponse, Depends(get_current_user)] = None,
@@ -130,10 +130,20 @@ async def list_businesses(
 ):
     """Return all businesses belonging to *workspace_id* (Req 3.1).
 
+    If *workspace_id* is omitted, resolves the user's first workspace.
     Only accessible to authenticated workspace members (Req 2.3, 2.7).
     """
+    target_ws = workspace_id
+    if not target_ws:
+        user_workspaces = db.get_user_workspaces(current_user.id)
+        if not user_workspaces:
+            return {"businesses": [], "total": 0}
+        target_ws = user_workspaces[0].get("workspace_id")
+        if not target_ws:
+            return {"businesses": [], "total": 0}
+
     svc = BusinessService(db)
-    businesses = svc.list_businesses(workspace_id, current_user.id, limit=limit, offset=offset)
+    businesses = svc.list_businesses(target_ws, current_user.id, limit=limit, offset=offset)
     return {"businesses": businesses, "total": len(businesses)}
 
 

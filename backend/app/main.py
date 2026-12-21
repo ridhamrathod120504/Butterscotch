@@ -24,12 +24,13 @@ app = FastAPI(
 )
 
 # ---------------------------------------------------------------------------
-# Middleware — order matters: outermost middleware runs first on the way in
-# and last on the way out.  CORS must wrap rate limiting so pre-flight
-# OPTIONS requests are handled before rate-limit checks.
+# Middleware — Starlette wraps middleware LIFO (last added = outermost).
+# Add CORSMiddleware LAST so it wraps RateLimitMiddleware and
+# RequestLoggingMiddleware and always attaches CORS headers even on errors.
 # ---------------------------------------------------------------------------
 
-# CORS (Req: CORS for frontend origin)
+app.add_middleware(RequestLoggingMiddleware)
+app.add_middleware(RateLimitMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
@@ -38,11 +39,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-# Rate limiting (Requirements 27.1–27.5)
-# Applied after CORS so OPTIONS pre-flight requests are exempt.
-app.add_middleware(RateLimitMiddleware)
-app.add_middleware(RequestLoggingMiddleware)
 
 # ---------------------------------------------------------------------------
 # Routers
