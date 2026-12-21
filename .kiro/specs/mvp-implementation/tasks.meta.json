@@ -1,0 +1,479 @@
+{
+  "pbtResults": {
+    "1.5 Write property test for password validation": {
+      "status": "passed",
+      "lastRunTimestamp": 1797170367492
+    },
+    "2.2 Write property tests for form validation": {
+      "status": "passed",
+      "lastRunTimestamp": 1797175014278
+    },
+    "2.8 Write property test for scraper retry behavior": {
+      "status": "passed",
+      "lastRunTimestamp": 1797178320595
+    },
+    "2.10 Write property test for token limit enforcement": {
+      "status": "passed",
+      "lastRunTimestamp": 1797178721082
+    },
+    "3.10 Write property tests for validation logic": {
+      "status": "passed",
+      "lastRunTimestamp": 1797262537719
+    }
+  },
+  "executionHistory": {
+    "1.1 Setup project structure and repositories": [
+      {
+        "executionId": "836e95a9-e1a9-4fbb-9886-258da319add3",
+        "chatSessionId": "sess_3422e15d-afe7-4d09-a187-37619067f843",
+        "timestamp": 1797143961821
+      },
+      {
+        "executionId": "836e95a9-e1a9-4fbb-9886-258da319add3",
+        "chatSessionId": "sess_3422e15d-afe7-4d09-a187-37619067f843",
+        "timestamp": 1797146986102
+      }
+    ],
+    "1.2 Configure Supabase project and database schema": [
+      {
+        "executionId": "122ce0a5-d7d4-490c-bcec-d5e85cf47a6d",
+        "chatSessionId": "sess_2f6ff88a-2107-49cb-bea7-73183081a277",
+        "timestamp": 1797156696558
+      },
+      {
+        "executionId": "122ce0a5-d7d4-490c-bcec-d5e85cf47a6d",
+        "chatSessionId": "sess_2f6ff88a-2107-49cb-bea7-73183081a277",
+        "timestamp": 1797166883170
+      }
+    ],
+    "1.3 Setup Redis and Celery job queue": [
+      {
+        "executionId": "9b9c4cf4-b7a6-42c8-8f0b-11a397880169",
+        "chatSessionId": "sess_e57d102b-0168-42eb-8240-729bc60951dd",
+        "timestamp": 1797167304240
+      },
+      {
+        "executionId": "9b9c4cf4-b7a6-42c8-8f0b-11a397880169",
+        "chatSessionId": "sess_e57d102b-0168-42eb-8240-729bc60951dd",
+        "timestamp": 1797167631635
+      }
+    ],
+    "1.4 Implement authentication with Supabase Auth": [
+      {
+        "executionId": "8aaf42c6-be8a-4997-bbf3-6da141df1879",
+        "chatSessionId": "sess_1e5a08c5-06f7-4fbc-8e73-21e1917cf546",
+        "timestamp": 1797167665640
+      },
+      {
+        "executionId": "8aaf42c6-be8a-4997-bbf3-6da141df1879",
+        "chatSessionId": "sess_1e5a08c5-06f7-4fbc-8e73-21e1917cf546",
+        "timestamp": 1797168541814
+      }
+    ],
+    "1.5 Write property test for password validation": [
+      {
+        "executionId": "19a40e24-8481-4145-a02f-42d130b6d539",
+        "chatSessionId": "sess_886f3eaf-c0ed-4c56-a292-5b0525f7e3bb",
+        "timestamp": 1797168662591
+      },
+      {
+        "executionId": "19a40e24-8481-4145-a02f-42d130b6d539",
+        "chatSessionId": "sess_886f3eaf-c0ed-4c56-a292-5b0525f7e3bb",
+        "timestamp": 1797170378814
+      }
+    ],
+    "1.6 Implement rate limiting with Redis": [
+      {
+        "executionId": "ee656834-857c-4a58-88ba-6f11dade6cf4",
+        "chatSessionId": "sess_baf17f7e-cca9-4ea0-a81b-23b285f2298d",
+        "timestamp": 1797170397681
+      },
+      {
+        "executionId": "ee656834-857c-4a58-88ba-6f11dade6cf4",
+        "chatSessionId": "sess_baf17f7e-cca9-4ea0-a81b-23b285f2298d",
+        "timestamp": 1797170952958
+      }
+    ],
+    "1.7 Setup frontend authentication flow": [
+      {
+        "executionId": "33b481d2-a370-4319-a2fa-cc2f6f032af1",
+        "chatSessionId": "sess_432f5cdc-406a-4cfd-94bf-fed550b4a716",
+        "timestamp": 1797171078864
+      },
+      {
+        "executionId": "14552f87-9205-4641-867d-3cb1ee235165",
+        "chatSessionId": "sess_6c8aca55-dc1f-4eca-8d94-ffcd8e5d3e00",
+        "timestamp": 1797171275367
+      },
+      {
+        "executionId": "14552f87-9205-4641-867d-3cb1ee235165",
+        "chatSessionId": "sess_6c8aca55-dc1f-4eca-8d94-ffcd8e5d3e00",
+        "timestamp": 1797171957334
+      }
+    ],
+    "1.8 Create dashboard layout and navigation": [
+      {
+        "executionId": "d12cd0d4-fb4b-49d6-b1e9-0cb2866b530d",
+        "chatSessionId": "sess_50f0fccd-9820-41e8-938e-19027a4e361c",
+        "timestamp": 1797171992570
+      },
+      {
+        "executionId": "d12cd0d4-fb4b-49d6-b1e9-0cb2866b530d",
+        "chatSessionId": "sess_50f0fccd-9820-41e8-938e-19027a4e361c",
+        "timestamp": 1797172490190
+      }
+    ],
+    "2.1 Create business onboarding form UI": [
+      {
+        "executionId": "e346bda0-791f-415b-bf12-d2aad8dfff96",
+        "chatSessionId": "sess_26a50142-faf6-47da-b1e1-08c3386e4911",
+        "timestamp": 1797172514152
+      },
+      {
+        "executionId": "e346bda0-791f-415b-bf12-d2aad8dfff96",
+        "chatSessionId": "sess_26a50142-faf6-47da-b1e1-08c3386e4911",
+        "timestamp": 1797174402911
+      }
+    ],
+    "2.2 Write property tests for form validation": [
+      {
+        "executionId": "bd4ba225-a7b4-4920-b290-57a2d1689e31",
+        "chatSessionId": "sess_7e9ec5d5-2a4b-411a-9c98-3ec42edc48b9",
+        "timestamp": 1797174470993
+      },
+      {
+        "executionId": "bd4ba225-a7b4-4920-b290-57a2d1689e31",
+        "chatSessionId": "sess_7e9ec5d5-2a4b-411a-9c98-3ec42edc48b9",
+        "timestamp": 1797175026147
+      }
+    ],
+    "2.3 Implement file upload for documents": [
+      {
+        "executionId": "e161dcda-4673-45b8-8b48-67f963a437ed",
+        "chatSessionId": "sess_6a14ffd0-1cad-4c7a-b642-be615098f7a3",
+        "timestamp": 1797175064629
+      },
+      {
+        "executionId": "e161dcda-4673-45b8-8b48-67f963a437ed",
+        "chatSessionId": "sess_6a14ffd0-1cad-4c7a-b642-be615098f7a3",
+        "timestamp": 1797176034666
+      }
+    ],
+    "2.4 Create business API endpoints": [
+      {
+        "executionId": "b791956e-0f59-4473-97a9-316aa2818db7",
+        "chatSessionId": "sess_0465ce12-d8d8-4990-a7fb-d5f4eefda84e",
+        "timestamp": 1797176317888
+      },
+      {
+        "executionId": "27981992-a026-4c53-87a5-2e0168cb41af",
+        "chatSessionId": "sess_d5e5265d-a722-4e49-9c03-1104cdc0392d",
+        "timestamp": 1797176589701
+      },
+      {
+        "executionId": "27981992-a026-4c53-87a5-2e0168cb41af",
+        "chatSessionId": "sess_d5e5265d-a722-4e49-9c03-1104cdc0392d",
+        "timestamp": 1797176734218
+      }
+    ],
+    "2.5 Implement document text extraction service": [
+      {
+        "executionId": "fd82f857-e12b-48b0-923a-a48b2dc2f3e8",
+        "chatSessionId": "sess_999a178a-99eb-4209-b4c6-aad923c237af",
+        "timestamp": 1797176754088
+      },
+      {
+        "executionId": "fd82f857-e12b-48b0-923a-a48b2dc2f3e8",
+        "chatSessionId": "sess_999a178a-99eb-4209-b4c6-aad923c237af",
+        "timestamp": 1797177087344
+      }
+    ],
+    "2.6 Build web scraping service for enrichment": [
+      {
+        "executionId": "91b0310b-7581-4cdd-beb1-8c05ebcdb79c",
+        "chatSessionId": "sess_66909831-cab4-4fd2-9595-4b5f99f5a79a",
+        "timestamp": 1797177114020
+      },
+      {
+        "executionId": "91b0310b-7581-4cdd-beb1-8c05ebcdb79c",
+        "chatSessionId": "sess_66909831-cab4-4fd2-9595-4b5f99f5a79a",
+        "timestamp": 1797177265419
+      }
+    ],
+    "2.7 Implement scraper error handling and retries": [
+      {
+        "executionId": "6ccb1ce5-e1a2-4b32-a581-7071df5bb0ce",
+        "chatSessionId": "sess_d544a584-ab2b-45bc-86d3-b33cd98eae24",
+        "timestamp": 1797177283956
+      },
+      {
+        "executionId": "6ccb1ce5-e1a2-4b32-a581-7071df5bb0ce",
+        "chatSessionId": "sess_d544a584-ab2b-45bc-86d3-b33cd98eae24",
+        "timestamp": 1797178165509
+      }
+    ],
+    "2.8 Write property test for scraper retry behavior": [
+      {
+        "executionId": "218bf150-ea52-44c0-aa3a-d517c8822e4d",
+        "chatSessionId": "sess_3064ed47-8567-4e50-8262-2f742e2f968d",
+        "timestamp": 1797178192349
+      },
+      {
+        "executionId": "218bf150-ea52-44c0-aa3a-d517c8822e4d",
+        "chatSessionId": "sess_3064ed47-8567-4e50-8262-2f742e2f968d",
+        "timestamp": 1797178330231
+      }
+    ],
+    "2.9 Implement LLM data extraction service": [
+      {
+        "executionId": "5cf92c0b-d775-426d-8295-4fca42e3e0c1",
+        "chatSessionId": "sess_362c98b2-9778-4b1f-a26c-a72ef7391206",
+        "timestamp": 1797178397261
+      },
+      {
+        "executionId": "5cf92c0b-d775-426d-8295-4fca42e3e0c1",
+        "chatSessionId": "sess_362c98b2-9778-4b1f-a26c-a72ef7391206",
+        "timestamp": 1797178598916
+      }
+    ],
+    "2.10 Write property test for token limit enforcement": [
+      {
+        "executionId": "fecac40d-078e-4531-99e6-e5f209aab386",
+        "chatSessionId": "sess_3f2b43c5-274e-423b-8a37-500ac34ef9db",
+        "timestamp": 1797178643597
+      },
+      {
+        "executionId": "fecac40d-078e-4531-99e6-e5f209aab386",
+        "chatSessionId": "sess_3f2b43c5-274e-423b-8a37-500ac34ef9db",
+        "timestamp": 1797178731944
+      }
+    ],
+    "2.11 Create Celery task for business enrichment": [
+      {
+        "executionId": "55d3bbd0-2fc5-460c-b72d-574574506341",
+        "chatSessionId": "sess_845f6252-1b94-4a5a-b1e3-3de3cf86a4fd",
+        "timestamp": 1797178760128
+      },
+      {
+        "executionId": "0ceedc04-58fa-4e09-a27f-26cbf18a9b04",
+        "chatSessionId": "sess_952519b4-d10e-413c-939f-e4198e877e2a",
+        "timestamp": 1797178952660
+      },
+      {
+        "executionId": "0ceedc04-58fa-4e09-a27f-26cbf18a9b04",
+        "chatSessionId": "sess_952519b4-d10e-413c-939f-e4198e877e2a",
+        "timestamp": 1797179119134
+      }
+    ],
+    "2.12 Implement follow-up question system": [
+      {
+        "executionId": "d3102f23-7353-4624-9328-06d902765bb9",
+        "chatSessionId": "sess_83f94229-35b7-43f2-9d07-f39448cdc8f8",
+        "timestamp": 1797179147236
+      },
+      {
+        "executionId": "d3102f23-7353-4624-9328-06d902765bb9",
+        "chatSessionId": "sess_83f94229-35b7-43f2-9d07-f39448cdc8f8",
+        "timestamp": 1797179704033
+      }
+    ],
+    "2.13 Build follow-up form UI component": [
+      {
+        "executionId": "477b37b3-cf26-4afc-8aac-243bdea34db0",
+        "chatSessionId": "sess_d04400b9-cea5-40c4-8953-abd487059c7c",
+        "timestamp": 1797179737492
+      },
+      {
+        "executionId": "477b37b3-cf26-4afc-8aac-243bdea34db0",
+        "chatSessionId": "sess_d04400b9-cea5-40c4-8953-abd487059c7c",
+        "timestamp": 1797180721768
+      }
+    ],
+    "2.14 Setup WebSocket service for real-time progress": [
+      {
+        "executionId": "7cd56715-34b5-45df-ad33-60880f212181",
+        "chatSessionId": "sess_8273eadb-2dca-48af-bda0-96858d04ac1c",
+        "timestamp": 1797180753351
+      },
+      {
+        "executionId": "7cd56715-34b5-45df-ad33-60880f212181",
+        "chatSessionId": "sess_8273eadb-2dca-48af-bda0-96858d04ac1c",
+        "timestamp": 1797181686675
+      }
+    ],
+    "2.15 Create dashboard home page with business stats": [
+      {
+        "executionId": "3453726e-51aa-4539-a8d9-a08b0b799533",
+        "chatSessionId": "sess_d57375ca-4d19-4b5c-b576-63656d9913f7",
+        "timestamp": 1797181717721
+      },
+      {
+        "executionId": "3453726e-51aa-4539-a8d9-a08b0b799533",
+        "chatSessionId": "sess_d57375ca-4d19-4b5c-b576-63656d9913f7",
+        "timestamp": 1797182245690
+      }
+    ],
+    "3.1 Implement lead generation strategy creation": [
+      {
+        "executionId": "f237b145-8404-4ab4-8d96-e725247c6b41",
+        "chatSessionId": "sess_4ee4221b-5870-4cbf-9374-a5edeff06230",
+        "timestamp": 1797255952413
+      },
+      {
+        "executionId": "f237b145-8404-4ab4-8d96-e725247c6b41",
+        "chatSessionId": "sess_4ee4221b-5870-4cbf-9374-a5edeff06230",
+        "timestamp": 1797256641544
+      },
+      {
+        "executionId": "5ea9b2ce-e450-4871-b6ba-d4b34f8fcc40",
+        "chatSessionId": "sess_8ffc2489-cc6f-4a5c-a4ca-f6b39a428187",
+        "timestamp": 1797256685814
+      },
+      {
+        "executionId": "d979857e-03fc-42e2-bf73-88a628010b97",
+        "chatSessionId": "sess_c3e107bb-c8b7-47f7-b13c-6059044735df",
+        "timestamp": 1797256799378
+      },
+      {
+        "executionId": "b23f6718-7447-47f1-b36c-29f8abc82beb",
+        "chatSessionId": "sess_b94285ae-50be-4109-8389-8bf295e9f9a7",
+        "timestamp": 1797257254316
+      },
+      {
+        "executionId": "4ba9b213-380e-4e67-b5b2-955917772a6c",
+        "chatSessionId": "sess_b0af949c-9e13-4c97-a1a0-63be4330d92f",
+        "timestamp": 1797259243761
+      },
+      {
+        "executionId": "4ba9b213-380e-4e67-b5b2-955917772a6c",
+        "chatSessionId": "sess_b0af949c-9e13-4c97-a1a0-63be4330d92f",
+        "timestamp": 1797259443591
+      }
+    ],
+    "3.2 Build lead generation settings UI": [
+      {
+        "executionId": "4d85a75d-b680-44c1-a39e-de3b55d900b3",
+        "chatSessionId": "sess_448c9895-d4e7-485d-a036-142143e857de",
+        "timestamp": 1797256841606
+      },
+      {
+        "executionId": "4d85a75d-b680-44c1-a39e-de3b55d900b3",
+        "chatSessionId": "sess_448c9895-d4e7-485d-a036-142143e857de",
+        "timestamp": 1797257018450
+      }
+    ],
+    "3.3 Create lead generation API endpoint": [
+      {
+        "executionId": "be82f50e-0699-480a-9b13-d96ea8be4e6e",
+        "chatSessionId": "sess_fc905b78-f74f-4040-8ae7-ce9338433db3",
+        "timestamp": 1797259473273
+      },
+      {
+        "executionId": "be82f50e-0699-480a-9b13-d96ea8be4e6e",
+        "chatSessionId": "sess_fc905b78-f74f-4040-8ae7-ce9338433db3",
+        "timestamp": 1797259665147
+      }
+    ],
+    "3.4 Build base scraper class": [
+      {
+        "executionId": "a35215c6-c069-49fa-8376-7d2b4edfcf0b",
+        "chatSessionId": "sess_a42d6c66-8b87-46de-8152-cd5fbf5dd08c",
+        "timestamp": 1797259707971
+      },
+      {
+        "executionId": "c66fe286-e07b-487c-9c7f-be018ec9a99b",
+        "chatSessionId": "sess_5e577c12-b1f4-42ef-86c8-c78755e6efc1",
+        "timestamp": 1797260139875
+      },
+      {
+        "executionId": "ec6422b8-462c-432c-86f0-d3409f8939bb",
+        "chatSessionId": "sess_5872342b-7c8c-4b4c-91d2-c69d677c52f0",
+        "timestamp": 1797260296623
+      },
+      {
+        "executionId": "ec6422b8-462c-432c-86f0-d3409f8939bb",
+        "chatSessionId": "sess_5872342b-7c8c-4b4c-91d2-c69d677c52f0",
+        "timestamp": 1797260450839
+      }
+    ],
+    "3.5 Implement Google Maps scraper": [
+      {
+        "executionId": "38360709-c795-4d2a-a146-e24c1cea6701",
+        "chatSessionId": "sess_84debd1a-e419-4b6e-ad3f-6a03ba3d5f82",
+        "timestamp": 1797260479557
+      },
+      {
+        "executionId": "38360709-c795-4d2a-a146-e24c1cea6701",
+        "chatSessionId": "sess_84debd1a-e419-4b6e-ad3f-6a03ba3d5f82",
+        "timestamp": 1797260676515
+      }
+    ],
+    "3.6 Implement JustDial scraper": [
+      {
+        "executionId": "94035b97-1187-49b8-b4fa-3182d6958f29",
+        "chatSessionId": "sess_6fd69aba-a389-4c40-a0f2-5af2ab08d5bf",
+        "timestamp": 1797260712495
+      },
+      {
+        "executionId": "94035b97-1187-49b8-b4fa-3182d6958f29",
+        "chatSessionId": "sess_6fd69aba-a389-4c40-a0f2-5af2ab08d5bf",
+        "timestamp": 1797261178493
+      }
+    ],
+    "3.7 Implement IndiaMART scraper": [
+      {
+        "executionId": "33078d20-84e4-4d05-9409-50574cbe2290",
+        "chatSessionId": "sess_e40323b6-801b-4685-8e08-e13a026060d5",
+        "timestamp": 1797261213468
+      },
+      {
+        "executionId": "33078d20-84e4-4d05-9409-50574cbe2290",
+        "chatSessionId": "sess_e40323b6-801b-4685-8e08-e13a026060d5",
+        "timestamp": 1797261542006
+      }
+    ],
+    "3.8 Implement LinkedIn scraper": [
+      {
+        "executionId": "65c99ef7-c6b1-4e4a-9ec4-cec5d88ae029",
+        "chatSessionId": "sess_274c3d8e-22e6-464b-a321-b615178c6aff",
+        "timestamp": 1797261560687
+      },
+      {
+        "executionId": "65c99ef7-c6b1-4e4a-9ec4-cec5d88ae029",
+        "chatSessionId": "sess_274c3d8e-22e6-464b-a321-b615178c6aff",
+        "timestamp": 1797261674151
+      }
+    ],
+    "3.9 Implement lead validation service": [
+      {
+        "executionId": "c1ba0a0d-c50d-4391-95fd-8f10c15a30e5",
+        "chatSessionId": "sess_33702fc2-a7d9-4f1a-906b-3d2afedf2b9d",
+        "timestamp": 1797261724083
+      },
+      {
+        "executionId": "c1ba0a0d-c50d-4391-95fd-8f10c15a30e5",
+        "chatSessionId": "sess_33702fc2-a7d9-4f1a-906b-3d2afedf2b9d",
+        "timestamp": 1797262135778
+      }
+    ],
+    "3.10 Write property tests for validation logic": [
+      {
+        "executionId": "cd44c964-a0cc-450e-aae3-c313899bfe9d",
+        "chatSessionId": "sess_91a47bba-9338-404e-9d08-9db42125411c",
+        "timestamp": 1797262224804
+      },
+      {
+        "executionId": "cd44c964-a0cc-450e-aae3-c313899bfe9d",
+        "chatSessionId": "sess_91a47bba-9338-404e-9d08-9db42125411c",
+        "timestamp": 1797262552396
+      }
+    ],
+    "3.11 Implement lead quality scoring service": [
+      {
+        "executionId": "221438fc-9147-492d-aa61-63508e127eef",
+        "chatSessionId": "sess_98842a90-e383-4c34-ae53-833a56b1b443",
+        "timestamp": 1797262591632
+      }
+    ]
+  }
+}
