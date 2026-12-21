@@ -19,8 +19,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Install Poetry and project dependencies
 RUN pip install --no-cache-dir "poetry==${POETRY_VERSION}"
 
-COPY pyproject.toml poetry.lock* ./
-RUN poetry install --only main --no-root --no-ansi
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
 
 # Install Playwright Chromium browser for JS-rendered scraping
 RUN playwright install chromium && playwright install-deps chromium || true
@@ -34,4 +34,4 @@ USER appuser
 
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:socket_app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "celery -A app.celery_app worker --loglevel=info --concurrency=1 -Q default,enrichment,scraping & exec uvicorn app.main:socket_app --host 0.0.0.0 --port ${PORT:-8000}"]
