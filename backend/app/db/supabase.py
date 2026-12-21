@@ -12,10 +12,11 @@ class SupabaseClient:
     """Singleton Supabase client for database operations"""
     
     _instance: Optional[Client] = None
+    _service_instance: Optional[Client] = None
     
     @classmethod
     def get_client(cls) -> Client:
-        """Get or create Supabase client instance"""
+        """Get or create Supabase client instance (anon key for auth flows)"""
         if cls._instance is None:
             if not settings.SUPABASE_URL or not settings.SUPABASE_KEY:
                 raise ValueError(
@@ -29,11 +30,25 @@ class SupabaseClient:
             logger.info("Supabase client initialized")
         
         return cls._instance
+
+    @classmethod
+    def get_service_client(cls) -> Client:
+        """Get or create server-side Supabase client (uses service_role key when set)."""
+        if cls._service_instance is None:
+            key = settings.SUPABASE_SERVICE_ROLE_KEY or settings.SUPABASE_KEY
+            if not settings.SUPABASE_URL or not key:
+                raise ValueError(
+                    "SUPABASE_URL and SUPABASE_KEY/SUPABASE_SERVICE_ROLE_KEY must be set"
+                )
+            cls._service_instance = create_client(settings.SUPABASE_URL, key)
+            logger.info("Supabase service client initialized")
+        return cls._service_instance
     
     @classmethod
     def reset(cls):
         """Reset client instance (useful for testing)"""
         cls._instance = None
+        cls._service_instance = None
 
 
 # Convenience function to get client (lazy initialization)
@@ -42,11 +57,16 @@ def get_supabase_client() -> Client:
     return SupabaseClient.get_client()
 
 
+def get_supabase_service_client() -> Client:
+    """Get server-side Supabase service client instance."""
+    return SupabaseClient.get_service_client()
+
+
 class DatabaseService:
     """Service for database operations using Supabase"""
     
     def __init__(self, client: Optional[Client] = None):
-        self.client = client or get_supabase_client()
+        self.client = client or get_supabase_service_client()
     
     # ========================================================================
     # Workspace Operations

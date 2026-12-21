@@ -328,26 +328,26 @@ CREATE POLICY "Owners can delete their workspaces" ON workspaces
   FOR DELETE
   USING (owner_id = auth.uid());
 
--- Workspace Members: Users can view members of their workspaces
+-- Workspace Members: Users can view their own membership rows (avoids RLS self-recursion)
+CREATE OR REPLACE FUNCTION is_workspace_admin(ws_id UUID)
+RETURNS BOOLEAN AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM workspace_members
+    WHERE workspace_id = ws_id
+      AND user_id = auth.uid()
+      AND role IN ('owner', 'admin')
+  );
+$$ LANGUAGE sql SECURITY DEFINER STABLE;
+
 DROP POLICY IF EXISTS "Users can view workspace members" ON workspace_members;
 CREATE POLICY "Users can view workspace members" ON workspace_members
   FOR SELECT
-  USING (
-    workspace_id IN (
-      SELECT workspace_id FROM workspace_members
-      WHERE user_id = auth.uid()
-    )
-  );
+  USING (user_id = auth.uid());
 
 DROP POLICY IF EXISTS "Owners and admins can manage members" ON workspace_members;
 CREATE POLICY "Owners and admins can manage members" ON workspace_members
   FOR ALL
-  USING (
-    workspace_id IN (
-      SELECT workspace_id FROM workspace_members
-      WHERE user_id = auth.uid() AND role IN ('owner', 'admin')
-    )
-  );
+  USING (is_workspace_admin(workspace_id));
 
 -- Businesses: Workspace isolation
 DROP POLICY IF EXISTS "Users can view workspace businesses" ON businesses;
