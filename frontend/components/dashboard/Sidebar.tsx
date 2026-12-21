@@ -13,9 +13,9 @@ import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/dashboard/businesses", label: "Businesses", icon: Building2 },
-  { href: "/dashboard/leads", label: "Leads", icon: Users },
-  { href: "/dashboard/settings", label: "Settings", icon: Settings },
+  { href: "/businesses", label: "Businesses", icon: Building2 },
+  { href: "/leads", label: "Leads", icon: Users },
+  { href: "/settings", label: "Settings", icon: Settings },
 ] as const;
 
 export function Sidebar() {
