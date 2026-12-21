@@ -1004,11 +1004,21 @@ class LLMService:
     """
 
     def __init__(self, cost_tracker: Optional[CostTracker] = None) -> None:
-        self._openai_client = AsyncOpenAI(api_key=settings.OPENAI_API_KEY)
+        base_url = settings.OPENAI_BASE_URL.strip() or None
+        self._model = settings.OPENAI_MODEL.strip() or MODEL
+        self._openai_client = AsyncOpenAI(
+            api_key=settings.OPENAI_API_KEY,
+            base_url=base_url,
+        )
         self.cost_tracker = cost_tracker or CostTracker()
 
         if _INSTRUCTOR_AVAILABLE:
-            self._instructor_client = instructor.from_openai(self._openai_client)
+            if base_url:
+                self._instructor_client = instructor.from_openai(
+                    self._openai_client, mode=instructor.Mode.JSON
+                )
+            else:
+                self._instructor_client = instructor.from_openai(self._openai_client)
         else:
             self._instructor_client = None
             logger.warning(
@@ -1262,7 +1272,7 @@ class LLMService:
         completion = None
         if callable(create_with_completion):
             result, completion = await create_with_completion(
-                model=MODEL,
+                model=self._model,
                 messages=messages,
                 response_model=response_model,
                 temperature=temperature,
@@ -1270,7 +1280,7 @@ class LLMService:
             )
         else:
             result = await completions.create(
-                model=MODEL,
+                model=self._model,
                 messages=messages,
                 response_model=response_model,
                 temperature=temperature,

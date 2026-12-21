@@ -50,9 +50,11 @@ class Settings(BaseSettings):
     REDIS_URL: str = "redis://localhost:6379/0"
 
     # -------------------------------------------------------------------------
-    # OpenAI
+    # OpenAI / Compatible LLM (DeepSeek, Groq, Gemini, OpenRouter)
     # -------------------------------------------------------------------------
     OPENAI_API_KEY: str = ""
+    OPENAI_BASE_URL: str = ""
+    OPENAI_MODEL: str = "gpt-4o-mini"
 
     # -------------------------------------------------------------------------
     # JWT (Req 1.2, 1.3)
