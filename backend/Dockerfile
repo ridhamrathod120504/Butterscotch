@@ -4,7 +4,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     POETRY_VERSION=1.8.4 \
     POETRY_VIRTUALENVS_CREATE=false \
-    POETRY_NO_INTERACTION=1
+    POETRY_NO_INTERACTION=1 \
+    PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 
 WORKDIR /app
 
@@ -23,7 +24,7 @@ COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Install Playwright Chromium browser for JS-rendered scraping
-RUN playwright install chromium && playwright install-deps chromium || true
+RUN playwright install chromium && (playwright install-deps chromium || true) && chmod -R 755 /ms-playwright
 
 # Copy application code
 COPY . .
