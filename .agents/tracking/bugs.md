@@ -7,6 +7,7 @@ Format: `ID | Severity | Status (open/fixing/fixed/wontfix) | Summary | Repro | 
 - (none)
 
 ## Fixed (newest first)
+- BUG-014 | S1 | fixed | `playwright install-deps chromium` failed silently in Docker because `/var/lib/apt/lists/*` was deleted earlier | Run Google Maps scraper on Render | Run `apt-get update && playwright install chromium && playwright install-deps chromium` before cleaning `apt` lists | 2026-12-26
 - BUG-013 | S1 | fixed | Playwright Chromium installed under `/root/.cache/ms-playwright` while container runs as `appuser`, causing Google Maps scraper to fail | Run `scrape_leads` on Render | Set `PLAYWRIGHT_BROWSERS_PATH=/ms-playwright` in `backend/Dockerfile` | 2026-12-26
 - BUG-012 | S1 | fixed | Celery worker drops `scrape_leads` as unregistered task (`scraping_tasks` missing from `app/tasks/__init__.py` & `celery_app.py` `include`) | Start lead generation | Imported `scrape_leads` in `app/tasks/__init__.py` and added `include=[...]` in `celery_app.py` | 2026-12-26
 - BUG-011 | S1 | fixed | `POST /api/v1/leads/generate` returns 503 (`PGRST204`: missing `target_count` and `settings_snapshot` columns on `lead_generation_batches`) | Start lead generation | Applied Supabase migration `add_batch_target_count_and_settings_snapshot` and reloaded schema cache | 2026-12-26

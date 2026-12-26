@@ -23,8 +23,8 @@ RUN pip install --no-cache-dir "poetry==${POETRY_VERSION}"
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Install Playwright Chromium browser for JS-rendered scraping
-RUN playwright install chromium && (playwright install-deps chromium || true) && chmod -R 755 /ms-playwright
+# Install Playwright Chromium browser and OS dependencies for JS-rendered scraping
+RUN apt-get update && playwright install chromium && playwright install-deps chromium && chmod -R 755 /ms-playwright && rm -rf /var/lib/apt/lists/*
 
 # Copy application code
 COPY . .
