@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { api, ApiError } from "@/lib/api";
 import { useAuthStore } from "@/stores/authStore";
+import { useWorkspaceStore } from "@/stores/workspaceStore";
 import { LeadGenProgress } from "@/components/leads/LeadGenProgress";
 import { LeadGenSettings } from "@/components/leads/LeadGenSettings";
 import { Badge } from "@/components/ui/badge";
@@ -180,20 +181,31 @@ export default function LeadsPage() {
     return () => clearTimeout(timer);
   }, [searchInput]);
 
-  // Load businesses on mount
+  const { currentWorkspace } = useWorkspaceStore();
+
+  // Load businesses on mount and when active workspace changes
   useEffect(() => {
     let active = true;
     async function loadBusinesses() {
       try {
+        const query = currentWorkspace?.id
+          ? `?workspace_id=${encodeURIComponent(currentWorkspace.id)}`
+          : "";
         const res = await api.get<{ businesses: BusinessSummary[] }>(
-          "/api/v1/businesses"
+          `/api/v1/businesses/${query}`
         );
         if (!active) return;
         const list = res.businesses ?? [];
         setBusinesses(list);
         if (list.length > 0) {
-          setSelectedBusinessId((prev) => prev || list[0].id);
+          setSelectedBusinessId((prev) =>
+            list.some((b) => b.id === prev) ? prev : list[0].id
+          );
         } else {
+          setSelectedBusinessId("");
+          setLeads([]);
+          setTotalCount(0);
+          setFilteredCount(0);
           setLoadState("loaded");
         }
       } catch (err) {
@@ -210,7 +222,7 @@ export default function LeadsPage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [currentWorkspace?.id]);
 
   // Load batches when selected business changes
   useEffect(() => {

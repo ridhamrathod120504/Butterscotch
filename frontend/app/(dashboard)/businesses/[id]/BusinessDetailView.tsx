@@ -146,6 +146,28 @@ export function BusinessDetailView() {
     fetchBusiness();
   }, [fetchBusiness]);
 
+  // Poll every 5s while enrichment is running so detail page updates automatically
+  useEffect(() => {
+    if (
+      business?.enrichment_status !== "enriching" &&
+      business?.enrichment_status !== "pending"
+    ) {
+      return;
+    }
+    const timer = setInterval(async () => {
+      try {
+        const data = await api.get<BusinessResponse | Business>(
+          `/api/v1/businesses/${businessId}`
+        );
+        const next = "business" in data ? data.business : data;
+        setBusiness(next);
+      } catch {
+        // ignore transient poll errors
+      }
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [business?.enrichment_status, businessId]);
+
   function handleFollowUpComplete(updatedBusiness: Record<string, unknown>) {
     setBusiness((prev) =>
       prev
@@ -266,13 +288,18 @@ export function BusinessDetailView() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             {business.primary_offerings &&
-              business.primary_offerings.length > 0 && (
+              (Array.isArray(business.primary_offerings)
+                ? business.primary_offerings.length > 0
+                : Boolean(business.primary_offerings)) && (
                 <div>
                   <p className="mb-1.5 text-xs font-medium uppercase tracking-wide text-zinc-400">
                     Offerings
                   </p>
                   <ul className="space-y-0.5">
-                    {business.primary_offerings.map((o) => (
+                    {(Array.isArray(business.primary_offerings)
+                      ? business.primary_offerings
+                      : [String(business.primary_offerings)]
+                    ).map((o) => (
                       <li
                         key={o}
                         className="flex items-center gap-1.5 text-sm text-zinc-700 dark:text-zinc-300"

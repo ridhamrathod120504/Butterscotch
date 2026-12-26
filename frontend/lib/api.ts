@@ -15,6 +15,8 @@ type RequestOptions = Omit<RequestInit, "body"> & {
   body?: unknown;
 };
 
+const DEFAULT_TIMEOUT_MS = 30_000;
+
 async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const { token, clearAuth } = useAuthStore.getState();
 
@@ -27,11 +29,28 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
     headers["Authorization"] = `Bearer ${token}`;
   }
 
-  const response = await fetch(`${BASE_URL}${path}`, {
-    ...options,
-    headers,
-    body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
-  });
+  const controller = new AbortController();
+  const timeoutId =
+    options.signal === undefined
+      ? setTimeout(() => controller.abort(), DEFAULT_TIMEOUT_MS)
+      : undefined;
+
+  let response: Response;
+  try {
+    response = await fetch(`${BASE_URL}${path}`, {
+      ...options,
+      headers,
+      signal: options.signal ?? controller.signal,
+      body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+    });
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") {
+      throw new ApiError(408, "Request timed out. Please try again.");
+    }
+    throw err;
+  } finally {
+    if (timeoutId !== undefined) clearTimeout(timeoutId);
+  }
 
   if (response.status === 401) {
     clearAuth();

@@ -10,6 +10,7 @@ import {
   Plus,
 } from "lucide-react";
 import { api, ApiError } from "@/lib/api";
+import { useWorkspaceStore } from "@/stores/workspaceStore";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -38,6 +39,7 @@ interface BusinessListResponse {
 // ─── Main page ────────────────────────────────────────────────────────────────
 
 export default function BusinessesPage() {
+  const { currentWorkspace } = useWorkspaceStore();
   const [businesses, setBusinesses] = useState<BusinessSummary[]>([]);
   const [loadState, setLoadState] = useState<"loading" | "loaded" | "error">(
     "loading"
@@ -48,8 +50,12 @@ export default function BusinessesPage() {
     setLoadState("loading");
     setLoadError(null);
     try {
-      const data =
-        await api.get<BusinessListResponse>("/api/v1/businesses");
+      const query = currentWorkspace?.id
+        ? `?workspace_id=${encodeURIComponent(currentWorkspace.id)}`
+        : "";
+      const data = await api.get<BusinessListResponse>(
+        `/api/v1/businesses/${query}`
+      );
       setBusinesses(data.businesses);
       setLoadState("loaded");
     } catch (err) {
@@ -60,7 +66,7 @@ export default function BusinessesPage() {
       setLoadError(message);
       setLoadState("error");
     }
-  }, []);
+  }, [currentWorkspace?.id]);
 
   useEffect(() => {
     fetchBusinesses();

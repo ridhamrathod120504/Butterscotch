@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 export function Header() {
   const router = useRouter();
   const { user, token, clearAuth } = useAuthStore();
-  const { currentWorkspace, workspaces, setWorkspaces, setCurrentWorkspace } =
+  const { currentWorkspace, workspaces, setWorkspaces, setCurrentWorkspace, clearWorkspaces } =
     useWorkspaceStore();
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -22,9 +22,12 @@ export function Header() {
   const userMenuRef = useRef<HTMLDivElement>(null);
   const workspaceMenuRef = useRef<HTMLDivElement>(null);
 
-  // Sync user's workspaces from API when authenticated
+  // Sync user's workspaces from API when authenticated user changes
   useEffect(() => {
-    if (!token) return;
+    if (!token) {
+      clearWorkspaces();
+      return;
+    }
     let active = true;
     api
       .get<{ workspaces: Workspace[] }>("/api/v1/workspaces")
@@ -39,7 +42,7 @@ export function Header() {
     return () => {
       active = false;
     };
-  }, [token, setWorkspaces]);
+  }, [token, user?.id, setWorkspaces, clearWorkspaces]);
 
   async function handleCreateWorkspace(e: React.FormEvent) {
     e.preventDefault();
@@ -89,6 +92,7 @@ export function Header() {
   }, []);
 
   function handleLogout() {
+    clearWorkspaces();
     clearAuth();
     router.push("/login");
   }

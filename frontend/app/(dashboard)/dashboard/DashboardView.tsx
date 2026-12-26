@@ -93,11 +93,23 @@ const MOCK_DATA: DashboardData = {
 // ─── Data fetching ────────────────────────────────────────────────────────────
 
 async function fetchDashboardData(workspaceId?: string): Promise<DashboardData> {
-  const params = workspaceId ? `?workspace_id=${workspaceId}` : "";
+  const params = workspaceId ? `?workspace_id=${encodeURIComponent(workspaceId)}` : "";
 
-  const businessesRes = await api.get<{ businesses: BusinessSummary[] }>(
-    `/api/v1/businesses/${params}`
-  );
+  let businessesRes: { businesses: BusinessSummary[] };
+  try {
+    businessesRes = await api.get<{ businesses: BusinessSummary[] }>(
+      `/api/v1/businesses/${params}`
+    );
+  } catch (err) {
+    // If the persisted workspace_id belongs to a previous account (403), fall back to user's default
+    if (err instanceof ApiError && err.status === 403 && workspaceId) {
+      businessesRes = await api.get<{ businesses: BusinessSummary[] }>(
+        "/api/v1/businesses/"
+      );
+    } else {
+      throw err;
+    }
+  }
   const business = businessesRes.businesses?.[0] ?? null;
 
   if (!business) {
@@ -171,6 +183,22 @@ export function DashboardView() {
 
   const { stats, business, recentBatches } = data;
   const isEnriching = business?.enrichment_status === "enriching";
+
+  // Poll every 5s while enrichment is running so UI updates even if WebSocket drops
+  useEffect(() => {
+    if (
+      business?.enrichment_status !== "enriching" &&
+      business?.enrichment_status !== "pending"
+    ) {
+      return;
+    }
+    const timer = setInterval(() => {
+      fetchDashboardData(currentWorkspace?.id)
+        .then((res) => setData(res))
+        .catch(() => {});
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [business?.enrichment_status, currentWorkspace?.id]);
 
   return (
     <div className="space-y-6">

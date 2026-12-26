@@ -27,20 +27,36 @@ function syncTokenCookie(token: string | null) {
   }
 }
 
+/** Clear workspace & draft storage when switching users or logging out. */
+function clearSessionCaches() {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.removeItem("workspace-storage");
+    localStorage.removeItem("business_onboarding_draft");
+  } catch {
+    // ignore storage errors
+  }
+}
+
 export const useAuthStore = create<AuthState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       user: null,
       token: null,
       isAuthenticated: false,
 
       setAuth: (user, token) => {
+        const prevUserId = get().user?.id;
+        if (prevUserId && prevUserId !== user.id) {
+          clearSessionCaches();
+        }
         syncTokenCookie(token);
         set({ user, token, isAuthenticated: true });
       },
 
       clearAuth: () => {
         syncTokenCookie(null);
+        clearSessionCaches();
         set({ user: null, token: null, isAuthenticated: false });
       },
     }),
