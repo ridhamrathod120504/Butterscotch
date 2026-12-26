@@ -194,10 +194,10 @@ async def _scrape_all_sources_parallel(
         "indiamart": IndiaMARTScraper(),
     }
     linkedin_scraper = LinkedInScraper()
-    if linkedin_scraper._session_path.exists():
+    if linkedin_scraper.session_path.exists():
         scrapers["linkedin"] = linkedin_scraper
     else:
-        logger.info("Skipping LinkedInScraper: no saved session at %s", linkedin_scraper._session_path)
+        logger.info("Skipping LinkedInScraper: no saved session at %s", linkedin_scraper.session_path)
 
     stop_heartbeat = asyncio.Event()
 
