@@ -35,6 +35,8 @@ interface Business {
     | "enriching"
     | "needs_followup"
     | "complete"
+    | "completed"
+    | "failed"
     | "incomplete";
   quality_score?: number;
   website_url?: string;
@@ -58,6 +60,8 @@ function statusLabel(status: Business["enrichment_status"]): string {
     enriching: "Enriching…",
     needs_followup: "Needs follow-up",
     complete: "Complete",
+    completed: "Complete",
+    failed: "Failed",
     incomplete: "Incomplete",
   };
   return labels[status] ?? status;
@@ -66,8 +70,8 @@ function statusLabel(status: Business["enrichment_status"]): string {
 function statusVariant(
   status: Business["enrichment_status"]
 ): "default" | "secondary" | "destructive" | "outline" {
-  if (status === "complete") return "default";
-  if (status === "needs_followup" || status === "incomplete")
+  if (status === "complete" || status === "completed") return "default";
+  if (status === "needs_followup" || status === "incomplete" || status === "failed")
     return "destructive";
   if (status === "enriching") return "secondary";
   return "outline";
@@ -123,10 +127,10 @@ export function BusinessDetailView() {
     setLoadState("loading");
     setLoadError(null);
     try {
-      const data = await api.get<BusinessResponse>(
+      const data = await api.get<BusinessResponse | Business>(
         `/api/v1/businesses/${businessId}`
       );
-      setBusiness(data.business);
+      setBusiness("business" in data ? data.business : data);
       setLoadState("loaded");
     } catch (err) {
       const message =

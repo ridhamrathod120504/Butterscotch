@@ -411,7 +411,7 @@ def enrich_business(self, business_id: str) -> dict[str, Any]:
 
         # Determine final status before persisting
         needs_followup = _needs_follow_up(profile)
-        final_status = "pending_followup" if needs_followup else "completed"
+        final_status = "needs_followup" if needs_followup else "completed"
         update_payload["enrichment_status"] = final_status
         update_payload["updated_at"] = datetime.now(tz=timezone.utc).isoformat()
 
