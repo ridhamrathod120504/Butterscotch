@@ -188,12 +188,16 @@ async def _scrape_all_sources_parallel(
     job_id: str,
 ) -> tuple[list[RawLead], list[str]]:
     """Run all 4 scrapers concurrently with periodic 10s WebSocket progress."""
-    scrapers = {
+    scrapers: dict[str, Any] = {
         "google_maps": GoogleMapsScraper(),
         "justdial": JustDialScraper(),
         "indiamart": IndiaMARTScraper(),
-        "linkedin": LinkedInScraper(),
     }
+    linkedin_scraper = LinkedInScraper()
+    if linkedin_scraper._session_path.exists():
+        scrapers["linkedin"] = linkedin_scraper
+    else:
+        logger.info("Skipping LinkedInScraper: no saved session at %s", linkedin_scraper._session_path)
 
     stop_heartbeat = asyncio.Event()
 
@@ -221,13 +225,17 @@ async def _scrape_all_sources_parallel(
                     )
 
     heartbeat_task = asyncio.create_task(_progress_heartbeat())
+    results: list[Any] = []
     try:
-        tasks = [
-            _run_scraper_for_source(source, scraper, queries_by_source.get(source, []))
-            for source, scraper in scrapers.items()
-            if queries_by_source.get(source)
-        ]
-        results = await asyncio.gather(*tasks, return_exceptions=True)
+        # Run sequentially to keep peak memory under 512MB on single-container free tier
+        for source, scraper in scrapers.items():
+            queries = queries_by_source.get(source)
+            if not queries:
+                continue
+            try:
+                results.append(await _run_scraper_for_source(source, scraper, queries))
+            except Exception as exc:  # noqa: BLE001
+                results.append(exc)
     finally:
         stop_heartbeat.set()
         await heartbeat_task
