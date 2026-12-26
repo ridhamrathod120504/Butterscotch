@@ -7,6 +7,8 @@ Format: `ID | Severity | Status (open/fixing/fixed/wontfix) | Summary | Repro | 
 - (none)
 
 ## Fixed (newest first)
+- BUG-012 | S1 | fixed | Celery worker drops `scrape_leads` as unregistered task (`scraping_tasks` missing from `app/tasks/__init__.py` & `celery_app.py` `include`) | Start lead generation | Imported `scrape_leads` in `app/tasks/__init__.py` and added `include=[...]` in `celery_app.py` | 2026-12-26
+- BUG-011 | S1 | fixed | `POST /api/v1/leads/generate` returns 503 (`PGRST204`: missing `target_count` and `settings_snapshot` columns on `lead_generation_batches`) | Start lead generation | Applied Supabase migration `add_batch_target_count_and_settings_snapshot` and reloaded schema cache | 2026-12-26
 - BUG-010 | S1 | fixed | Follow-up submission crashes 500 (`PGRST204`: missing `follow_up_completed` column on `businesses`) | Submit follow-up answers | Applied Supabase migration `add_business_follow_up_completed` and reloaded schema cache | 2026-12-26
 - BUG-009 | S1 | fixed | `api.ts` has no request timeout and dashboard/detail pages don't poll during `enriching`, leaving users stuck on loading screens | Cold start or Redis pub/sub drop | Added 30s `AbortController` timeout in `api.ts` and 5s enrichment polling in `DashboardView` & `BusinessDetailView` | 2026-12-26
 - BUG-008 | S1 | fixed | Switching accounts leaves previous user's `workspace-storage` and `business_onboarding_draft` in `localStorage` (403s & wrong businesses) | Logout/login as another user | Cleared session caches on `setAuth` user change & `clearAuth`; scoped `businesses/page.tsx` & `leads/page.tsx` to `currentWorkspace` | 2026-06-26

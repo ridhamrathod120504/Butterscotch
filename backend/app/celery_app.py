@@ -17,6 +17,11 @@ celery_app = Celery(
     "freedom_tasks",
     broker=settings.CELERY_BROKER_URL,
     backend=settings.CELERY_RESULT_BACKEND,
+    include=[
+        "app.tasks.enrichment_tasks",
+        "app.tasks.scraping_tasks",
+        "app.tasks.test_tasks",
+    ],
 )
 
 # Celery configuration
