@@ -123,7 +123,11 @@ class AuthService:
                 }
             )
         except Exception as exc:
-            logger.error("Supabase sign_up error: %s", exc)
+            msg = str(exc)
+            logger.error("Supabase sign_up error: %s", msg)
+            lowered = msg.lower()
+            if any(k in lowered for k in ("invalid", "already", "registered", "password", "rate")):
+                raise ValueError(msg) from exc
             raise RuntimeError("Authentication service error") from exc
 
         if response.user is None:
