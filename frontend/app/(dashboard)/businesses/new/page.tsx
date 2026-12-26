@@ -15,6 +15,8 @@ import {
   Upload,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { api, ApiError } from "@/lib/api";
+import { useWorkspaceStore } from "@/stores/workspaceStore";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -439,8 +441,10 @@ function StepReview({ values, documentUrls }: { values: FormData; documentUrls: 
 
 export default function NewBusinessPage() {
   const router = useRouter();
+  const { currentWorkspace, setWorkspaces } = useWorkspaceStore();
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [lastSaved, setLastSaved] = useState<Date | null>(null);
   // Document URLs collected from the FileUpload component (task 2.3)
   const [documentUrls, setDocumentUrls] = useState<string[]>([]);
@@ -448,10 +452,27 @@ export default function NewBusinessPage() {
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     mode: "onChange",
-    defaultValues: loadDraft(),
+    defaultValues: {
+      company_name: "",
+      industry: "",
+      target_customer: "",
+      offerings: "",
+      company_size: "",
+      geographic_focus: "",
+      website_url: "",
+      additional_context: "",
+    },
   });
 
-  const { handleSubmit, trigger, watch, getValues } = form;
+  const { handleSubmit, trigger, watch, getValues, reset } = form;
+
+  // Hydrate saved draft on client only to avoid SSR hydration mismatch (#418)
+  useEffect(() => {
+    const draft = loadDraft();
+    if (Object.keys(draft).length > 0) {
+      reset((prev) => ({ ...prev, ...draft }));
+    }
+  }, [reset]);
 
   // ── Auto-save ──────────────────────────────────────────────────────────────
 
@@ -497,15 +518,67 @@ export default function NewBusinessPage() {
 
   async function onSubmit(data: FormData) {
     setIsSubmitting(true);
+    setSubmitError(null);
     try {
-      // Clear saved draft after successful submit
+      let workspaceId = currentWorkspace?.id;
+      if (!workspaceId) {
+        const wsRes = await api.get<{ workspaces: Array<{ id: string; name: string; role?: string }> }>("/api/v1/workspaces");
+        if (wsRes.workspaces?.length) {
+          setWorkspaces(wsRes.workspaces as Parameters<typeof setWorkspaces>[0]);
+          workspaceId = wsRes.workspaces[0].id;
+        }
+      }
+
+      if (!workspaceId) {
+        throw new Error("No workspace found. Please refresh or create a workspace first.");
+      }
+
+      const rawWebsite = data.website_url?.trim();
+      const websiteUrl = rawWebsite
+        ? /^https?:\/\//i.test(rawWebsite)
+          ? rawWebsite
+          : `https://${rawWebsite}`
+        : null;
+
+      const geoFocus = data.geographic_focus
+        ? data.geographic_focus
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean)
+        : [];
+
+      const payload = {
+        workspace_id: workspaceId,
+        company_name: data.company_name.trim(),
+        industry: data.industry,
+        target_customer: data.target_customer.trim(),
+        offerings: data.offerings.trim(),
+        company_size: data.company_size?.trim() || null,
+        geographic_focus: geoFocus,
+        website_url: websiteUrl,
+        additional_context: data.additional_context?.trim() || null,
+        document_urls: documentUrls,
+      };
+
+      const res = await api.post<{ business: { id: string }; job_id: string | null }>(
+        "/api/v1/businesses/",
+        payload
+      );
+
       localStorage.removeItem(AUTOSAVE_KEY);
-      // TODO (task 2.4): POST to /api/v1/businesses with data + documentUrls
-      const payload = { ...data, document_urls: documentUrls };
-      console.log("Business data ready for submission:", payload);
-      router.push("/dashboard?onboarding=complete");
+      if (res.business?.id) {
+        router.push(`/businesses/${res.business.id}`);
+      } else {
+        router.push("/dashboard?onboarding=complete");
+      }
     } catch (err) {
-      console.error("Failed to submit business:", err);
+      const message =
+        err instanceof ApiError
+          ? err.message
+          : err instanceof Error
+          ? err.message
+          : "Failed to create business. Please try again.";
+      setSubmitError(message);
       setIsSubmitting(false);
     }
   }
@@ -613,6 +686,12 @@ export default function NewBusinessPage() {
             {currentStep === 4 && <StepReview values={values as FormData} documentUrls={documentUrls} />}
           </CardContent>
 
+          {submitError && (
+            <div className="mx-6 mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-400">
+              {submitError}
+            </div>
+          )}
+
           {/* Navigation footer */}
           <div className="flex items-center justify-between border-t border-zinc-100 p-6 dark:border-zinc-700">
             <Button
@@ -626,12 +705,12 @@ export default function NewBusinessPage() {
             </Button>
 
             {currentStep < STEPS.length ? (
-              <Button type="button" onClick={goNext}>
+              <Button key="next-btn" type="button" onClick={goNext}>
                 Next
                 <ArrowRight className="h-4 w-4" />
               </Button>
             ) : (
-              <Button type="submit" disabled={isSubmitting}>
+              <Button key="submit-btn" type="submit" disabled={isSubmitting}>
                 {isSubmitting ? (
                   <>
                     <span className="animate-spin">⟳</span>

@@ -94,36 +94,44 @@ const MOCK_DATA: DashboardData = {
 
 async function fetchDashboardData(workspaceId?: string): Promise<DashboardData> {
   const params = workspaceId ? `?workspace_id=${workspaceId}` : "";
-  const batchQuery = params ? `${params}&limit=5` : "?limit=5";
 
-  // Fetch in parallel; each call degrades gracefully on error.
-  const [businessesResult, leadsResult, batchesResult] = await Promise.allSettled([
-    api.get<{ businesses: BusinessSummary[] }>(`/api/v1/businesses/${params}`),
-    api.get<{ total: number; stats: LeadStats }>(`/api/v1/leads/stats${params}`),
-    api.get<{ batches: BatchSummary[] }>(`/api/v1/leads/batches${batchQuery}`),
-  ]);
+  const businessesRes = await api.get<{ businesses: BusinessSummary[] }>(
+    `/api/v1/businesses/${params}`
+  );
+  const business = businessesRes.businesses?.[0] ?? null;
 
-  // Business — use first one (most recent) or null
-  const business =
-    businessesResult.status === "fulfilled"
-      ? (businessesResult.value.businesses?.[0] ?? null)
-      : null;
-
-  // Lead stats — fall back to zeros
-  let stats: LeadStats = { total: 0, new_leads: 0, hot: 0, warm: 0 };
-  if (leadsResult.status === "fulfilled") {
-    stats = leadsResult.value.stats ?? {
-      total: leadsResult.value.total ?? 0,
-      new_leads: 0,
-      hot: 0,
-      warm: 0,
+  if (!business) {
+    return {
+      stats: { total: 0, new_leads: 0, hot: 0, warm: 0 },
+      business: null,
+      recentBatches: [],
     };
   }
 
-  // Recent batches — fall back to empty list
+  const [leadsResult, batchesResult] = await Promise.allSettled([
+    api.get<{
+      leads: Array<{ pipeline_stage?: string; lead_tier?: string }>;
+      total_count: number;
+    }>(`/api/v1/leads?business_id=${business.id}&limit=100`),
+    api.get<{ batches: BatchSummary[] }>(
+      `/api/v1/leads/batches?business_id=${business.id}`
+    ),
+  ]);
+
+  let stats: LeadStats = { total: 0, new_leads: 0, hot: 0, warm: 0 };
+  if (leadsResult.status === "fulfilled") {
+    const leads = leadsResult.value.leads ?? [];
+    stats = {
+      total: leadsResult.value.total_count ?? leads.length,
+      new_leads: leads.filter((l) => l.pipeline_stage === "new").length,
+      hot: leads.filter((l) => l.lead_tier === "hot").length,
+      warm: leads.filter((l) => l.lead_tier === "warm").length,
+    };
+  }
+
   const recentBatches =
     batchesResult.status === "fulfilled"
-      ? (batchesResult.value.batches ?? [])
+      ? (batchesResult.value.batches ?? []).slice(0, 5)
       : [];
 
   return { stats, business, recentBatches };

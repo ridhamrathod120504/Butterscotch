@@ -1,8 +1,8 @@
 <!-- agents-kit: project brain v1 -->
 # PROJECT.md - Single Source of Truth
 
-> **Status:** NEW
-> **Last updated:** - (by -)
+> **Status:** ACTIVE
+> **Last updated:** 2026-12-26 (by Antigravity)
 > Status values: `NEW` -> `ACTIVE` -> `MAINTENANCE` -> `ARCHIVED`
 
 **How this file works**
@@ -26,51 +26,56 @@ Dump everything. Example prompts to yourself:
 ---
 
 ## 1. What we're building
-- **Name:** TBD
-- **One-liner:** TBD
-- **Problem / why now:** TBD
-- **Target users:** TBD
-- **Success looks like (measurable):** TBD
-- **Non-goals (NOT building):** TBD
+- **Name:** Freedom AI - Lead Gen SaaS
+- **One-liner:** AI-powered business onboarding, enrichment, lead generation, and CRM platform for Indian businesses.
+- **Problem / why now:** Replaces 4-5 manual workers with automated multi-source scraping, LLM enrichment, and pipeline tracking.
+- **Target users:** Indian businesses (small to enterprise).
+- **Success looks like (measurable):** End-to-end live flow working: auth -> business onboarding + LLM enrichment -> lead generation -> CRM list/detail/bulk/CSV export, with uptime monitoring.
+- **Non-goals (NOT building):** Step 3 outreach (voice/email/WhatsApp) until beta validation.
 
 ## 2. Scope
 ### Must-have (MVP)
-- [ ] TBD
+- [x] Phase 1-3: Auth, workspaces, business onboarding + LLM enrichment, lead generation engine, CRM list/detail/bulk/CSV export
+- [x] Phase 4: Docker, logging, monitoring, CORS & RLS fixes
+- [ ] Live verification: Supabase Auth config, login, business creation + LLM enrichment, lead gen + CRM, UptimeRobot monitor
 
 ### Should-have
-- [ ] TBD
+- [ ] Post-MVP monitoring & error tracking polish
 
 ### Later / ideas
-- TBD
+- Step 3: Automated outreach (AI voice calls, emails, WhatsApp)
 
 ## 3. Tech & environment
-- **Stack:** TBD
-- **Hosting / infra:** TBD
-- **Key services / APIs:** TBD
-- **Repo layout (top level):** TBD
+- **Stack:** Next.js 16 / React 19 / TypeScript / Tailwind CSS (frontend); Python 3.12 / FastAPI / Celery / Playwright / BeautifulSoup (backend); Supabase Postgres + Auth; Upstash Redis; OpenAI-compatible LLM (`OPENAI_BASE_URL` / `OPENAI_MODEL`).
+- **Hosting / infra:** Netlify (`butterscotch-20w2`, `https://butterscotch-20w2.netlify.app`), Render (`srv-dckmairtqb8s73f40810`, `https://butterscotch-2ds8.onrender.com`), Supabase (`jpnqkegwzwipyjwqgyxe`), Upstash Redis (`rediss://`).
+- **Key services / APIs:** Supabase Auth & Postgres, OpenAI/DeepSeek/Groq/Gemini via OpenAI SDK, Sentry, Slack webhook.
+- **Repo layout (top level):** `frontend/`, `backend/`, `netlify.toml`, `docker-compose.yml`, `docker-compose.prod.yml`, `nginx.conf`, `.agents/`.
 - **Commands:**
-  - install: TBD
-  - dev: TBD
+  - install: `cd frontend && npm install` / `cd backend && pip install -r requirements.txt`
+  - dev: `cd frontend && npm run dev` / `cd backend && uvicorn app.main:app --reload`
   - test: TBD
-  - lint: TBD
-  - build: TBD
-  - deploy: TBD
-- **Env vars needed (names only, never values):** TBD
-- **Constraints (budget, deadline, compliance, devices/browsers, performance):** TBD
-- **Assumptions the agent made (confirm or correct):** none yet
+  - lint: `cd frontend && npm run lint`
+  - build: `cd frontend && npm run build`
+  - deploy: Push to `main` (Netlify auto-deploys frontend; Render auto-deploys backend)
+- **Env vars needed (names only, never values):** Frontend: `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SENTRY_DSN`. Backend (Render): `APP_NAME`, `CELERY_BROKER_URL`, `CELERY_RESULT_BACKEND`, `CORS_ORIGINS`, `DEBUG`, `ENVIRONMENT`, `FLOWER_PASSWORD`, `FLOWER_USER`, `JWT_ALGORITHM`, `JWT_EXPIRATION_MINUTES`, `JWT_SECRET_KEY`, `LOG_FILE`, `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_MODEL`, `REDIS_URL`, `SENTRY_DSN`, `SLACK_WEBHOOK_URL`, `SUPABASE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_URL`.
+- **Constraints (budget, deadline, compliance, devices/browsers, performance):** Low-cost MVP; free-tier/low-cost LLM & hosting.
+- **Assumptions the agent made (confirm or correct):** `ridhamrathod120504@gmail.com` is the owner test account; Supabase `service_role` needs explicit `GRANT`s on `public` tables.
 
 ---
 
 ## 4. Current status  *(agent-maintained)*
-- **Phase:** not started
-- **Working on now:** -
-- **Done recently:** -
-- **Blocked / waiting on:** -
-- **Open questions:** -
-- **Top risks:** -
+- **Phase:** Live deployment verification (post-Phase 4)
+- **Working on now:** Fixing Supabase table grants, confirming user & disabling email confirmation, verifying live E2E flow.
+- **Done recently:** Fixed CORS, sidebar routes, `workspace_members` RLS recursion, `DatabaseService` using `service_role` key (`93a013c`).
+- **Blocked / waiting on:** `service_role` missing `SELECT`/`INSERT`/`UPDATE`/`DELETE` grants on `public` tables (discovered in Render logs).
+- **Open questions:** Whether DeepSeek has credits or needs switch to Groq/Gemini.
+- **Top risks:** LLM provider quota/credits; Render cold starts before UptimeRobot is added.
 
 ## 5. Next actions  *(agent-maintained; first item = do next)*
-1. Run project onboarding (agent reads Section 0 and fills this file).
+1. Grant `public` schema table/sequence privileges to `service_role` & `authenticated` in Supabase, and confirm `ridhamrathod120504@gmail.com`.
+2. Disable "Confirm email" in Supabase Auth Email provider.
+3. Log in at `https://butterscotch-20w2.netlify.app/login`, create a business at `/businesses/new`, and verify LLM enrichment + Render logs.
+4. Test lead generation + CRM list/detail/bulk/CSV export, then add UptimeRobot 5-min ping on `https://butterscotch-2ds8.onrender.com/health`.
 
 ## 6. Pointers  *(agent-maintained)*
 - Tasks: `.agents/tracking/TASKS.md`
